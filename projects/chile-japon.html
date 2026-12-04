@@ -10,14 +10,14 @@
     <!-- Barlow Condensed = barra de navegación y textos. Londrina Solid = títulos.
          Si este proyecto usa otras tipografías, agrégalas aquí (Google Fonts). -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;800&family=Londrina+Solid:wght@100;400;900&family=Montserrat:wght@500;700&family=Anton&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;800&family=Londrina+Solid:wght@100;400;900&family=Montserrat:ital,wght@0,500;0,600;0,700;1,500&family=Anton&display=swap"
       rel="stylesheet"
     />
 
     <!-- Primero los estilos generales, después los de esta página (el orden importa) -->
-    <link rel="stylesheet" href="../css/styles.css?v=20261204g" />
-    <link rel="stylesheet" href="../css/proyecto4.css?v=20261204g" />
-    <link rel="stylesheet" href="../css/smooth.css?v=20261204g" />
+    <link rel="stylesheet" href="../css/styles.css?v=20261204t" />
+    <link rel="stylesheet" href="../css/proyecto4.css?v=20261204t" />
+    <link rel="stylesheet" href="../css/smooth.css?v=20261204t" />
   </head>
 
   <body class="page-proyecto4">
@@ -27,7 +27,7 @@
         <button class="lang-btn" id="lang-btn" type="button">ES</button>
         <img class="lang-hint" src="../img/flecha-idioma.svg" alt="" aria-hidden="true" />
 
-        <a class="navbar__logo" href="../index.html?v=20261204g">
+        <a class="navbar__logo" href="../index.html?v=20261204t">
           <img src="../img/blaz.svg" alt="BLAZ" />
         </a>
 
@@ -36,19 +36,19 @@
           <nav class="navbar__links" aria-label="Main">
             <a
               class="nav-link nav-link--red"
-              href="../index.html?v=20261204g#about"
+              href="../index.html?v=20261204t#about"
               data-i18n="nav.about"
               >About</a
             >
             <a
               class="nav-link nav-link--green"
-              href="../index.html?v=20261204g#works"
+              href="../index.html?v=20261204t#works"
               data-i18n="nav.works"
               >Works</a
             >
             <a
               class="nav-link nav-link--yellow"
-              href="../index.html?v=20261204g#contact"
+              href="../index.html?v=20261204t#contact"
               data-i18n="nav.contact"
               >Contact</a
             >
@@ -69,8 +69,9 @@
       </header>
 
       <!-- 2. Descripción corta -->
-      <p class="p4-text p4-lead" data-i18n="p4.intro">
-        Write here a short description of the project: what it is, who it is for and the idea behind it.
+      <p class="p4-text p4-lead">
+        <span data-i18n="p4.intro">Call for entries to design the official logo for the 130th anniversary of diplomatic relations between Chile and Japan.</span>
+        <em class="p4-note" data-i18n="p4.intro.note">Design proposal not selected.</em>
       </p>
 
       <!-- 3. Video (recuadro negro). Para activarlo: pon tu .mp4 en img/chile-japon/ y quita el comentario. -->
@@ -102,7 +103,14 @@
           <span class="p4-label p4-label--left"   style="left:10%;   top:71.6%" data-i18n="p4.c.copihue">Copihue</span>
           <span class="p4-label p4-label--bottom" style="left:61.6%; top:96%"   data-i18n="p4.c.volcanoes">Volcanoes</span>
         </div>
-        <p class="p4-text" data-i18n="p4.concepts.text">Describe the concepts behind the design.</p>
+        <p class="p4-text p4-lead-in" data-i18n="p4.concepts.1">Paragraph.</p>
+        <ul class="p4-list">
+          <li data-i18n="p4.concepts.2">Concept 2</li>
+          <li data-i18n="p4.concepts.3">Concept 3</li>
+          <li data-i18n="p4.concepts.4">Concept 4</li>
+          <li data-i18n="p4.concepts.5">Concept 5</li>
+          <li data-i18n="p4.concepts.6">Concept 6</li>
+        </ul>
       </section>
 
       <!-- 6. PROCESO CREATIVO: 8 imágenes (3 cuadradas + 5 circulares) + descripción.
@@ -119,7 +127,11 @@
           <img class="p4-shape--ci" src="../img/chile-japon/p5.png" alt="Process 7" />
           <img class="p4-shape--ci" src="../img/chile-japon/p6.png" alt="Process 8" />
         </div>
-        <p class="p4-text" data-i18n="p4.process.text">Describe the creative process.</p>
+        <ul class="p4-list">
+          <li data-i18n="p4.process.1">Step 1</li>
+          <li data-i18n="p4.process.2">Step 2</li>
+          <li data-i18n="p4.process.3">Step 3</li>
+        </ul>
       </section>
 
       <!-- 7. VERSIONES FINALES: 4 imágenes circulares + comentario -->
@@ -131,7 +143,11 @@
           <img src="../img/chile-japon/logo color2.svg" alt="Final version 3" />
           <img src="../img/chile-japon/logo BN.svg" alt="Final version 4" />
         </div>
-        <p class="p4-text" data-i18n="p4.final.text">Comment on the final versions.</p>
+        <p class="p4-text p4-lead-in" data-i18n="p4.final.1">Paragraph.</p>
+        <ul class="p4-list">
+          <li data-i18n="p4.final.2">Application 2</li>
+          <li data-i18n="p4.final.3">Application 3</li>
+        </ul>
       </section>
 
       <!-- 8. TIPOGRAFÍA Y COLORES -->
@@ -151,7 +167,9 @@
       <!-- 9. REFLEXIÓN: párrafo + imagen + párrafo + 2 imágenes en paralelo -->
       <section class="p4-section">
         <h2 class="p4-banner" data-i18n="p4.sec.reflect">Reflection</h2>
-        <p class="p4-text" data-i18n="p4.reflect.1">First paragraph of the reflection.</p>
+        <p class="p4-text" data-i18n="p4.reflect.1a">First paragraph of the reflection.</p>
+        <p class="p4-text p4-question" data-i18n="p4.reflect.q">Question.</p>
+        <p class="p4-text p4-answer" data-i18n="p4.reflect.1b">Answer.</p>
         <img class="p4-wide p4-half" src="../img/chile-japon/letrasabajo1.png" alt="Reflection image" />
         <p class="p4-text" data-i18n="p4.reflect.2">Second paragraph of the reflection.</p>
         <div class="p4-pair">
@@ -162,21 +180,21 @@
     </main>
 
     <!-- Botones laterales: este proyecto es el último de la lista -->
-    <a class="side-btn side-btn--prev" href="frame.html?v=20261204g" aria-label="Previous project: FRAME">
+    <a class="side-btn side-btn--prev" href="frame.html?v=20261204t" aria-label="Previous project: FRAME">
       <span class="side-btn__fill"></span>
       <img src="../img/boton1.svg" alt="" />
       <span class="side-btn__text" data-i18n="btn.back">Go back!</span>
     </a>
-    <a class="side-btn side-btn--next" href="../index.html?v=20261204g#works" aria-label="Back to projects">
+    <a class="side-btn side-btn--next" href="../index.html?v=20261204t#works" aria-label="Back to projects">
       <span class="side-btn__fill"></span>
       <img src="../img/boton1.svg" alt="" />
       <span class="side-btn__text" data-i18n="btn.projects">Back to projects</span>
     </a>
 
-    <script src="../js/translations.js?v=20261204g"></script>
-    <script src="../js/main.js?v=20261204g"></script>
+    <script src="../js/translations.js?v=20261204t"></script>
+    <script src="../js/main.js?v=20261204t"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-    <script src="../js/smooth.js?v=20261204g"></script>
-    <script src="../js/proyecto4.js?v=20261204g"></script>
+    <script src="../js/smooth.js?v=20261204t"></script>
+    <script src="../js/proyecto4.js?v=20261204t"></script>
   </body>
 </html>

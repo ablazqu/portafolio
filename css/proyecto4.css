@@ -6,6 +6,7 @@
    Aquí también irán los efectos propios de esta página.
    ========================================================= */
 body.page-proyecto4 {
+  overflow-x: clip;       /* evita una barra horizontal por las franjas de 100vw */
   --p4-bg: #ffffff;       /* fondo de la columna */
   --p4-ink: #1a1a1a;      /* color del texto */
   --p4-red: #d9322e;      /* franjas de título de sección */
@@ -23,7 +24,7 @@ body.page-proyecto4 {
 
 /* ---------- Columna central ---------- */
 body.page-proyecto4 .content {
-  max-width: 760px;
+  max-width: 760px;    /* ancho de la columna de contenido (imágenes y texto) */
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -68,6 +69,54 @@ body.page-proyecto4 .content img {
   width: var(--p4-video-w);
   margin: 0 auto;
 }
+/* segunda línea de la descripción: cursiva */
+.p4-note {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.875rem;         /* un poco más pequeña que el texto normal */
+}
+
+/* Primer párrafo antes de una lista: queda un poco más cerca de ella */
+.p4-lead-in {
+  margin-bottom: -0.5rem;
+}
+
+/* Listas con la silueta del pez koi como viñeta (img/chile-japon/koi-vineta.png) */
+.p4-list {
+  margin: 0;
+  padding: 0 0 0 2.2rem;
+  list-style: none;
+  font-family: var(--p4-font-body);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.85;                /* interlineado dentro de cada punto */
+}
+.p4-list li {
+  position: relative;
+  margin-bottom: 0.6rem;            /* espacio entre un punto y otro */
+}
+.p4-list li:last-child {
+  margin-bottom: 0;
+}
+.p4-list li::before {
+  --koi-tilt: -68deg;               /* inclinación: negativo = cabeza arriba, positivo = cabeza abajo; 0 = horizontal */
+  content: "";
+  position: absolute;
+  left: -2.2rem;
+  top: 0.62rem;                     /* centra el pez con la primera línea */
+  width: 1.3rem;                    /* tamaño de la viñeta (proporción 460:212) */
+  height: 0.6rem;
+  background: url("../img/chile-japon/koi-vineta.png") center / contain no-repeat;
+  transform: rotate(var(--koi-tilt));   /* en diagonal, como los peces del logotipo */
+}
+
+/* Reflexión: la pregunta se separa del primer párrafo y queda pegada a su respuesta */
+.p4-question {
+  margin-top: 1.25rem;
+  margin-bottom: -0.75rem;
+  font-weight: 600;                 /* un poco más marcada */
+}
 
 /* ---------- Video (recuadro negro) ---------- */
 .p4-video {
@@ -100,8 +149,10 @@ body.page-proyecto4 .content img {
   height: var(--p4-bar-h);
   display: flex;
   align-items: center;
-  margin: 0.75rem -1.5rem 0;           /* sale hasta los bordes de la columna */
-  padding: 0 1.5rem;
+  /* A todo el ancho de la pantalla (de borde a borde), aunque la columna sea más angosta.
+     El texto se mantiene alineado con el borde izquierdo de la columna. */
+  margin: 0.75rem calc(50% - 50vw) 0;
+  padding: 0 calc(50vw - 50%);
   background: var(--p4-red);
   color: var(--p4-on-red);
   font-family: var(--p4-font-title);
@@ -157,6 +208,15 @@ body.page-proyecto4 .content img {
   width: 100%;
   height: auto;
 }
+/* Diseños presentados: los dos logotipos van hacia los extremos de una fila más ancha que la
+   columna (centrada). Cada uno mantiene su tamaño (348 px); el espacio sobrante queda en medio. */
+.p4-pair--tall {
+  --pair-w: min(1040px, calc(100vw - 15rem));   /* ancho de la fila (deja libres los botones laterales) */
+  width: var(--pair-w);
+  margin-left: calc(50% - var(--pair-w) / 2);   /* centra la fila aunque sea más ancha que la columna */
+  grid-template-columns: repeat(2, minmax(0, 348px));
+  justify-content: space-between;               /* un logotipo en cada extremo */
+}
 .p4-pair--tall img {
   /* sin recorte: cada imagen se muestra completa con su proporción original */
   height: auto;
@@ -180,7 +240,7 @@ body.page-proyecto4 .content img {
   white-space: nowrap;
   font-family: Impact, "Anton", "Haettenschweiler", sans-serif;   /* Impact (la del logo); Anton es la parecida si el equipo no tiene Impact */
   font-weight: 400;
-  font-size: clamp(0.9rem, 3.6vw, 1.4rem);
+  font-size: clamp(0.8rem, 3.2vw, 1.25rem);
   letter-spacing: 0.04em;
   line-height: 1;
   text-transform: uppercase;
@@ -227,11 +287,12 @@ body.page-proyecto4 .content img {
 
 /* ---------- Versiones finales: 4 circulares ---------- */
 .p4-final {
+  /* Versiones finales: 2 x 2, centrados. Cada logotipo mide 218 px. */
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  max-width: 460px;
-  margin: 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 218px));
+  justify-content: center;
+  column-gap: 6rem;                 /* separación horizontal */
+  row-gap: 3rem;                    /* separación vertical */
 }
 .p4-final img {
   width: 100%;
@@ -250,10 +311,11 @@ body.page-proyecto4 .content img {
   margin-left: calc(min(100%, 460px) * -0.0426);   /* compensa el margen izquierdo vacío del dibujo */
 }
 .p4-swatches {
+  /* Mismo ancho que la palabra "Impact" de la imagen de tipografía (988 de 1080 de su ancho):
+     el primer cuadro queda alineado con el inicio y el rosado con el final. */
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1.5rem;
+  justify-content: space-between;
+  width: calc(min(100%, 460px) * 0.9148);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -275,6 +337,18 @@ body.page-proyecto4 .content img {
    MÓVIL
    ========================================================= */
 @media (max-width: 700px) {
+  .p4-final {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    row-gap: 1.75rem;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+  .p4-pair--tall {
+    --pair-w: calc(100vw - 2rem);
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
   body.page-proyecto4 .content {
     padding: 1.5rem 1rem 4rem;
   }
@@ -282,14 +356,12 @@ body.page-proyecto4 .content img {
     width: 56%;   /* más margen a los lados para los textos */
   }
   .p4-label {
-    font-size: 0.8rem;
+    font-size: 0.72rem;
     letter-spacing: 0.02em;
   }
   .p4-banner {
     --p4-bar-h: 2.4rem;
     --p4-bar-h-stuck: 1.5rem;
-    margin: 0.75rem -1rem 0;
-    padding: 0 1rem;
     font-size: 1rem;
   }
   .p4-banner.is-stuck {
