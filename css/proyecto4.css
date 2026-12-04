@@ -337,6 +337,16 @@ body.page-proyecto4 .content img {
    MÓVIL
    ========================================================= */
 @media (max-width: 700px) {
+  /* Reflexión: las dos últimas imágenes van una sobre otra (a todo el ancho) */
+  .p4-pair:not(.p4-pair--tall) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  /* Espacio en blanco al final: permite subir la última imagen por encima de los botones laterales
+     (Go back / Back to projects), que están fijos a ~67% de la altura de la pantalla */
+  body.page-proyecto4 .content {
+    padding-bottom: 75svh;
+  }
   .p4-final {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1.5rem;
@@ -350,7 +360,7 @@ body.page-proyecto4 .content img {
     gap: 1rem;
   }
   body.page-proyecto4 .content {
-    padding: 1.5rem 1rem 4rem;
+    padding: 1.5rem 1rem 75svh;   /* 75svh de espacio al final (ver arriba) */
   }
   .p4-concept {
     width: 56%;   /* más margen a los lados para los textos */
