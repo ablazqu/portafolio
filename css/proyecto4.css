@@ -1,0 +1,298 @@
+/* =========================================================
+   PÁGINA DE PROYECTO: PLANTILLA (proyecto4)
+   Se carga DESPUÉS de styles.css y lo sobrescribe donde haga falta.
+   Los colores están en las variables de abajo: cámbialos y toda la página cambia.
+   Las clases empiezan con "p4-" para no chocar con las del inicio.
+   Aquí también irán los efectos propios de esta página.
+   ========================================================= */
+body.page-proyecto4 {
+  --p4-bg: #ffffff;       /* fondo de la columna */
+  --p4-ink: #1a1a1a;      /* color del texto */
+  --p4-red: #d9322e;      /* franjas de título de sección */
+  --p4-on-red: #ffffff;   /* texto de las franjas */
+
+  /* Tipografías de esta página */
+  --p4-font-title: "Montserrat", sans-serif;   /* categorías (franjas): Bold 700 */
+  /* ancho del bloque título + descripción + video (comparten el borde izquierdo) */
+  --p4-video-w: min(100%, 520px, calc(70vh * 4 / 3));
+
+  --p4-font-body: "Montserrat", sans-serif;    /* cuerpo de texto: Medium 500 */
+
+  background: #ffffff;    /* también quita el gif del inicio */
+}
+
+/* ---------- Columna central ---------- */
+body.page-proyecto4 .content {
+  max-width: 760px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 1.5rem 4rem;
+  background: var(--p4-bg);
+  color: var(--p4-ink);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+body.page-proyecto4 .content img {
+  display: block;
+}
+
+/* ---------- Título (imagen) ---------- */
+.p4-hero {
+  display: flex;
+  justify-content: flex-start;   /* título alineado a la izquierda */
+  /* mismo ancho que el video, para que compartan el borde izquierdo */
+  width: var(--p4-video-w);
+  margin: 0 auto;
+}
+.p4-hero h1 {
+  margin: 0;
+}
+.p4-title-img {
+  width: min(100%, 190px);
+  height: auto;
+}
+
+/* ---------- Texto ---------- */
+.p4-text {
+  margin: 0;
+  font-family: var(--p4-font-body);
+  font-weight: 500;          /* Medium */
+  font-size: 1rem;
+  line-height: 1.65;
+  white-space: pre-line;   /* respeta los saltos de línea de translations.js (\n) */
+}
+/* descripción bajo el título: mismo ancho y borde izquierdo que el título y el video */
+.p4-lead {
+  width: var(--p4-video-w);
+  margin: 0 auto;
+}
+
+/* ---------- Video (recuadro negro) ---------- */
+.p4-video {
+  aspect-ratio: 4 / 3;
+  /* más pequeño, y nunca más alto que la pantalla */
+  width: var(--p4-video-w);
+  margin: 0 auto;   /* centrado */
+  background: #000;
+}
+.p4-video video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;   /* se ve completo, sin recortar */
+}
+
+/* ---------- Secciones + franja roja ---------- */
+/* Las secciones "desaparecen" como cajas: así todas las franjas son hijas directas de
+   .content y pueden apilarse una bajo otra al hacer scroll. */
+.p4-section {
+  display: contents;
+}
+.p4-banner {
+  --p4-bar-h: 2.75rem;                 /* alto de cada franja en su lugar normal */
+  --p4-bar-h-stuck: 1.7rem;            /* alto cuando queda apilada arriba (más fina; define cuánto ocupa la pila) */
+  position: sticky;                    /* se queda pegada arriba; su top lo calcula js/proyecto4.js */
+  top: 4.5rem;
+  z-index: 20;
+  box-sizing: border-box;
+  height: var(--p4-bar-h);
+  display: flex;
+  align-items: center;
+  margin: 0.75rem -1.5rem 0;           /* sale hasta los bordes de la columna */
+  padding: 0 1.5rem;
+  background: var(--p4-red);
+  color: var(--p4-on-red);
+  font-family: var(--p4-font-title);
+  font-weight: 700;          /* Bold */
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);   /* separa las franjas cuando se apilan */
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.25s ease, color 0.25s ease, height 0.25s ease,
+    margin-bottom 0.25s ease, font-size 0.25s ease;
+}
+/* Franja apilada arriba: más fina. El margen inferior compensa lo que se achica,
+   así el resto de la página no se mueve. */
+.p4-banner.is-stuck {
+  height: var(--p4-bar-h-stuck);
+  margin-bottom: calc(var(--p4-bar-h) - var(--p4-bar-h-stuck));
+  font-size: 0.8rem;
+}
+/* Hover: relleno blanco y letras rojas */
+@media (hover: hover) {
+  .p4-banner:hover {
+    background: #ffffff;
+    color: var(--p4-red);
+  }
+}
+.p4-banner:focus-visible {
+  background: #ffffff;
+  color: var(--p4-red);
+  outline: 2px solid var(--p4-red);
+  outline-offset: -2px;
+}
+
+/* ---------- Imágenes ---------- */
+.p4-wide {
+  width: 100%;
+  height: auto;
+}
+/* misma medida que cada imagen de un par (mitad de la columna menos medio espacio) */
+.p4-half {
+  width: calc(50% - 0.5rem);
+  margin: 0 auto;   /* centrada; quita esta línea para alinearla a la izquierda */
+}
+.p4-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.p4-pair img {
+  width: 100%;
+  height: auto;
+}
+.p4-pair--tall img {
+  /* sin recorte: cada imagen se muestra completa con su proporción original */
+  height: auto;
+  object-fit: contain;
+}
+
+/* ---------- Conceptos: imagen con textos en las flechas ----------
+   La imagen ocupa el centro y deja margen a los lados para los textos.
+   Cada texto se ubica con left/top (en % de la imagen) directo en el HTML. */
+.p4-concept {
+  position: relative;
+  width: 66%;
+  margin: 2rem auto;
+}
+.p4-concept img {
+  width: 100%;
+  height: auto;
+}
+.p4-label {
+  position: absolute;
+  white-space: nowrap;
+  font-family: Impact, "Anton", "Haettenschweiler", sans-serif;   /* Impact (la del logo); Anton es la parecida si el equipo no tiene Impact */
+  font-weight: 400;
+  font-size: clamp(0.9rem, 3.6vw, 1.4rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.p4-label--top    { transform: translate(-50%, calc(-100% - 0.9rem)); }
+.p4-label--bottom { transform: translate(-50%, 0.1rem); }
+.p4-label--left   { transform: translate(calc(-100% - 0.2rem), -50%); }
+.p4-label--right  { transform: translate(0.5rem, -50%); }
+
+/* ---------- Proceso creativo: 3 cuadradas + 5 circulares ---------- */
+/* La caja es un lienzo: cada imagen se coloca con left/top/width en % del lienzo.
+   Izquierda: 3 cuadradas (imágenes 1, 3, 5 del HTML). Derecha: 5 circulares en zigzag
+   (imágenes 2, 4, 6, 7, 8). Para mover una, cambia sus números en las líneas de abajo. */
+.p4-process {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 497 / 557;
+  margin: 0 auto;
+}
+.p4-process img {
+  position: absolute;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+/* cuadradas (columna izquierda) */
+.p4-process img:nth-child(1) { left: 0;     top: 8.4%;  width: 29.4%; }
+.p4-process img:nth-child(3) { left: 0;     top: 36.6%; width: 29.4%; }
+.p4-process img:nth-child(5) { left: 0;     top: 65%;   width: 29.4%; }
+/* circulares (zigzag a la derecha) */
+.p4-process img:nth-child(2) { left: 41.2%; top: 0;     width: 26.2%; }
+.p4-process img:nth-child(4) { left: 73.4%; top: 18.3%; width: 26.6%; }
+.p4-process img:nth-child(6) { left: 41.2%; top: 38%;   width: 26.2%; }
+.p4-process img:nth-child(7) { left: 73.4%; top: 56.4%; width: 26.6%; }
+.p4-process img:nth-child(8) { left: 41.2%; top: 76.3%; width: 26.2%; }
+.p4-shape--ci {
+  border-radius: 50%;
+}
+/* Giros de imágenes del proceso (se cuentan en orden: 1, 2, 3...).
+   Número negativo = contra el reloj. Cambia los grados o añade más líneas. */
+.p4-process img:nth-child(1) { rotate: -90deg; }  /* imagen 1: 90° contra el reloj */
+.p4-process img:nth-child(3),
+.p4-process img:nth-child(5) { rotate: 180deg; }  /* imágenes 3 y 5: 180° */
+
+/* ---------- Versiones finales: 4 circulares ---------- */
+.p4-final {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 460px;
+  margin: 0 auto;
+}
+.p4-final img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* ---------- Tipografía y colores ---------- */
+.p4-type-img {
+  /* typo.svg es un cuadro de 1080x1080 con la muestra en la franja central:
+     se recorta el espacio vacío de arriba y abajo para que el texto quede cerca */
+  width: min(100%, 460px);
+  aspect-ratio: 1080 / 320;
+  object-fit: cover;
+  margin-left: calc(min(100%, 460px) * -0.0426);   /* compensa el margen izquierdo vacío del dibujo */
+}
+.p4-swatches {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.p4-swatch {
+  width: 150px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.5rem 0.6rem;
+  background: var(--color);
+  color: var(--text);
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+/* =========================================================
+   MÓVIL
+   ========================================================= */
+@media (max-width: 700px) {
+  body.page-proyecto4 .content {
+    padding: 1.5rem 1rem 4rem;
+  }
+  .p4-concept {
+    width: 56%;   /* más margen a los lados para los textos */
+  }
+  .p4-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+  }
+  .p4-banner {
+    --p4-bar-h: 2.4rem;
+    --p4-bar-h-stuck: 1.5rem;
+    margin: 0.75rem -1rem 0;
+    padding: 0 1rem;
+    font-size: 1rem;
+  }
+  .p4-banner.is-stuck {
+    font-size: 0.72rem;
+  }
+}

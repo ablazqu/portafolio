@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chile – Japón 130 – BLAZ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Barlow Condensed = barra de navegación y textos. Londrina Solid = títulos.
+         Si este proyecto usa otras tipografías, agrégalas aquí (Google Fonts). -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;800&family=Londrina+Solid:wght@100;400;900&family=Montserrat:wght@500;700&family=Anton&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Primero los estilos generales, después los de esta página (el orden importa) -->
+    <link rel="stylesheet" href="../css/styles.css?v=20261204g" />
+    <link rel="stylesheet" href="../css/proyecto4.css?v=20261204g" />
+    <link rel="stylesheet" href="../css/smooth.css?v=20261204g" />
+  </head>
+
+  <body class="page-proyecto4">
+    <!-- ================= BARRA DE NAVEGACIÓN (igual que en el inicio) ================= -->
+    <header class="navbar">
+      <div class="navbar__inner">
+        <button class="lang-btn" id="lang-btn" type="button">ES</button>
+        <img class="lang-hint" src="../img/flecha-idioma.svg" alt="" aria-hidden="true" />
+
+        <a class="navbar__logo" href="../index.html?v=20261204g">
+          <img src="../img/blaz.svg" alt="BLAZ" />
+        </a>
+
+        <div class="navbar__info">
+          <p class="navbar__name">Antonia Blázquez A.</p>
+          <nav class="navbar__links" aria-label="Main">
+            <a
+              class="nav-link nav-link--red"
+              href="../index.html?v=20261204g#about"
+              data-i18n="nav.about"
+              >About</a
+            >
+            <a
+              class="nav-link nav-link--green"
+              href="../index.html?v=20261204g#works"
+              data-i18n="nav.works"
+              >Works</a
+            >
+            <a
+              class="nav-link nav-link--yellow"
+              href="../index.html?v=20261204g#contact"
+              data-i18n="nav.contact"
+              >Contact</a
+            >
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= CONTENIDO =================
+         PLANTILLA: cada bloque (<section> o <figure>) se puede borrar, mover o copiar.
+         Las imágenes de ejemplo están en img/chile-japon/ : cámbialas por las tuyas. -->
+    <main class="content">
+      <!-- 1. Título del proyecto (imagen). Cambia src por tu imagen del título. -->
+      <header class="p4-hero">
+        <h1>
+          <img class="p4-title-img" src="../img/chile-japon/titulo.svg" alt="Logotipo 130 años – Chile · Japón" />
+        </h1>
+      </header>
+
+      <!-- 2. Descripción corta -->
+      <p class="p4-text p4-lead" data-i18n="p4.intro">
+        Write here a short description of the project: what it is, who it is for and the idea behind it.
+      </p>
+
+      <!-- 3. Video (recuadro negro). Para activarlo: pon tu .mp4 en img/chile-japon/ y quita el comentario. -->
+      <div class="p4-video">
+        
+        <video src="../img/chile-japon/logo animado.mp4" autoplay loop muted playsinline aria-label="Animated logo"></video>
+        
+      </div>
+
+      <!-- 4. DISEÑOS PRESENTADOS: 2 imágenes verticales -->
+      <section class="p4-section">
+        <h2 class="p4-banner" data-i18n="p4.sec.presented">Presented designs</h2>
+        <div class="p4-pair p4-pair--tall">
+          <img src="../img/chile-japon/logocoloroficial.png" alt="Design 1" />
+          <img src="../img/chile-japon/logo BN.svg" alt="Design 2" />
+        </div>
+      </section>
+
+      <!-- 5. CONCEPTOS: imagen con componentes señalados + descripción -->
+      <section class="p4-section">
+        <h2 class="p4-banner" data-i18n="p4.sec.concepts">Concepts</h2>
+        <!-- Imagen con textos en las puntas de las flechas (se traducen solos).
+             Para mover un texto: cambia left/top en su style="" (porcentajes de la imagen). -->
+        <div class="p4-concept">
+          <img src="../img/chile-japon/conceptos.svg" alt="Logo components" />
+          <span class="p4-label p4-label--top"    style="left:40.6%; top:2%"    data-i18n="p4.c.unity">Unity</span>
+          <span class="p4-label p4-label--left"   style="left:9.6%;  top:27.6%" data-i18n="p4.c.sakura">Sakura</span>
+          <span class="p4-label p4-label--right"  style="left:92%;   top:49%"   data-i18n="p4.c.info">Information</span>
+          <span class="p4-label p4-label--left"   style="left:10%;   top:71.6%" data-i18n="p4.c.copihue">Copihue</span>
+          <span class="p4-label p4-label--bottom" style="left:61.6%; top:96%"   data-i18n="p4.c.volcanoes">Volcanoes</span>
+        </div>
+        <p class="p4-text" data-i18n="p4.concepts.text">Describe the concepts behind the design.</p>
+      </section>
+
+      <!-- 6. PROCESO CREATIVO: 8 imágenes (3 cuadradas + 5 circulares) + descripción.
+           Clase p4-shape--sq = cuadrada, p4-shape--ci = circular. -->
+      <section class="p4-section">
+        <h2 class="p4-banner" data-i18n="p4.sec.process">Creative process</h2>
+        <div class="p4-process">
+          <img class="p4-shape--sq" src="../img/chile-japon/3.jpeg" alt="Process 1" />
+          <img class="p4-shape--ci" src="../img/chile-japon/p2.png" alt="Process 2" />
+          <img class="p4-shape--sq" src="../img/chile-japon/2.jpeg" alt="Process 3" />
+          <img class="p4-shape--ci" src="../img/chile-japon/proceso3.svg" alt="Process 4" />
+          <img class="p4-shape--sq" src="../img/chile-japon/1.jpeg" alt="Process 5" />
+          <img class="p4-shape--ci" src="../img/chile-japon/p4.png" alt="Process 6" />
+          <img class="p4-shape--ci" src="../img/chile-japon/p5.png" alt="Process 7" />
+          <img class="p4-shape--ci" src="../img/chile-japon/p6.png" alt="Process 8" />
+        </div>
+        <p class="p4-text" data-i18n="p4.process.text">Describe the creative process.</p>
+      </section>
+
+      <!-- 7. VERSIONES FINALES: 4 imágenes circulares + comentario -->
+      <section class="p4-section">
+        <h2 class="p4-banner" data-i18n="p4.sec.final">Final versions</h2>
+        <div class="p4-final">
+          <img src="../img/chile-japon/logocoloroficial.png" alt="Final version 1" />
+          <img src="../img/chile-japon/logocolor2.png" alt="Final version 2" />
+          <img src="../img/chile-japon/logo color2.svg" alt="Final version 3" />
+          <img src="../img/chile-japon/logo BN.svg" alt="Final version 4" />
+        </div>
+        <p class="p4-text" data-i18n="p4.final.text">Comment on the final versions.</p>
+      </section>
+
+      <!-- 8. TIPOGRAFÍA Y COLORES -->
+      <section class="p4-section">
+        <h2 class="p4-banner" data-i18n="p4.sec.type">Typography and colors</h2>
+        <img class="p4-type-img" src="../img/chile-japon/typo.svg" alt="Typography sample" />
+        <p class="p4-text" data-i18n="p4.type.text">Comment on the typography.</p>
+
+        <!-- Cambia el color y el código en cada <li> (--color = fondo, --text = color del código) -->
+        <ul class="p4-swatches">
+          <li class="p4-swatch" style="--color: #e52621; --text: #ffffff">#e52621</li>
+          <li class="p4-swatch" style="--color: #f6b5c4; --text: #1a1a1a">#f6b5c4</li>
+        </ul>
+        <p class="p4-text" data-i18n="p4.colors.text">Comment on the colors.</p>
+      </section>
+
+      <!-- 9. REFLEXIÓN: párrafo + imagen + párrafo + 2 imágenes en paralelo -->
+      <section class="p4-section">
+        <h2 class="p4-banner" data-i18n="p4.sec.reflect">Reflection</h2>
+        <p class="p4-text" data-i18n="p4.reflect.1">First paragraph of the reflection.</p>
+        <img class="p4-wide p4-half" src="../img/chile-japon/letrasabajo1.png" alt="Reflection image" />
+        <p class="p4-text" data-i18n="p4.reflect.2">Second paragraph of the reflection.</p>
+        <div class="p4-pair">
+          <img src="../img/chile-japon/logo4.svg" alt="Reflection image 1" />
+          <img src="../img/chile-japon/logo5.svg" alt="Reflection image 2" />
+        </div>
+      </section>
+    </main>
+
+    <!-- Botones laterales: este proyecto es el último de la lista -->
+    <a class="side-btn side-btn--prev" href="frame.html?v=20261204g" aria-label="Previous project: FRAME">
+      <span class="side-btn__fill"></span>
+      <img src="../img/boton1.svg" alt="" />
+      <span class="side-btn__text" data-i18n="btn.back">Go back!</span>
+    </a>
+    <a class="side-btn side-btn--next" href="../index.html?v=20261204g#works" aria-label="Back to projects">
+      <span class="side-btn__fill"></span>
+      <img src="../img/boton1.svg" alt="" />
+      <span class="side-btn__text" data-i18n="btn.projects">Back to projects</span>
+    </a>
+
+    <script src="../js/translations.js?v=20261204g"></script>
+    <script src="../js/main.js?v=20261204g"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="../js/smooth.js?v=20261204g"></script>
+    <script src="../js/proyecto4.js?v=20261204g"></script>
+  </body>
+</html>

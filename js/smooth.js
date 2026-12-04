@@ -52,6 +52,8 @@
     });
   }
 
+  window.blazLenis = lenis;   // lo usan otras páginas (p. ej. js/proyecto4.js) para deslizarse con inercia
+
   // ---------- Parallax ----------
   const items = Array.from(document.querySelectorAll('[data-parallax]')).map(function (el) {
     return { el: el, speed: parseFloat(el.getAttribute('data-parallax')) || 0 };
